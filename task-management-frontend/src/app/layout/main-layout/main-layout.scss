@@ -1,0 +1,101 @@
+@use '../../../styles' as *;
+
+/* ✨ SKIP LINK FOR ACCESSIBILITY */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--color-text-primary, var(--neutral-almost-black));
+  color: var(--color-background, var(--neutral-white));
+  padding: var(--space-2) var(--space-4);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  z-index: var(--z-overlay);
+  font-weight: 600;
+  transition: all var(--transition-fast) ease;
+
+  &:focus {
+    top: 6px;
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+.main-layout {
+  height: 100vh;
+  background: var(--background);
+
+  &.sidebar-open {
+    .app-header {
+      padding-left: calc(280px + var(--space-md));
+    }
+  }
+
+  .layout-container {
+    height: calc(100vh - 64px);
+    background: var(--background);
+
+    .mat-drawer-content, .mat-sidenav-content {
+      transition: transform var(--transition-normal) ease;
+    }
+  }
+
+  .main-sidenav {
+    width: 280px;
+    border-right: 0;
+    /* Match sidebar brand purple to avoid darker area below content */
+    background: #8E24AA;
+    box-shadow: var(--shadow-lg);
+
+    .mat-drawer-inner-container {
+      display: flex;
+      flex-direction: column;
+      overflow: visible;
+      /* Ensure inner container occupies full height so child fills */
+      height: 100%;
+    }
+  }
+
+  .main-content {
+    background: var(--background);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-content {
+    flex: 1;
+    overflow-y: auto;
+    background: var(--background);
+    min-height: 0;
+    scroll-behavior: smooth;
+
+    /* Custom scrollbar */
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: var(--gray-300);
+      border-radius: 3px;
+      transition: background-color var(--transition-fast) ease;
+
+      &:hover {
+        background-color: var(--primary);
+      }
+    }
+  }
+}
+
+/* Mobile-first responsive design */
+@media (max-width: $tablet) {
+  .main-layout {
+    .main-sidenav {
+      width: 100%;
+      max-width: 280px;
+    }
+  }
+}

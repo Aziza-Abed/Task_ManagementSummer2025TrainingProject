@@ -1,0 +1,16 @@
+<div class="splash-container" [class.leaving]="leaving">
+  <div class="splash-content">
+    <div class="logo-container">
+      <div class="app-logo">✔</div>
+      <div class="app-name">Task Flow</div>
+    </div>
+
+    <p class="tagline">{{ getStatusMessage() }}</p>
+
+    <div class="loading-spinner">
+      <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+    </div>
+
+    <p class="status-text">{{ getSubMessage() }}</p>
+  </div>
+</div>

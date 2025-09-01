@@ -1,0 +1,53 @@
+@use '../auth-shared';
+
+.auth-container {
+  background: #8E24AA;
+}
+mat-card-subtitle {
+  font-size: 1rem;
+  margin-top: 1.5rem;
+
+}
+
+.auth-card {
+  max-width: 400px;
+}
+
+mat-card-title {
+
+  font-size: 31px;
+
+  &::after {
+    width: 35px;
+  }
+}
+
+/* Normalize heading inside the card title so it doesn't double-size */
+mat-card-title h1,
+mat-card-title h2,
+mat-card-title h3,
+mat-card-title h4,
+mat-card-title h5,
+mat-card-title h6 {
+  font: inherit;
+  font-weight: inherit;
+  margin: 0;
+}
+
+@keyframes loginIconBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-12deg);
+  }
+  60% {
+    transform: scale(1.15) rotate(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.header-icon {
+  animation: loginIconBounce 1s ease-out 0.4s both;
+}

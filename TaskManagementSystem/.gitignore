@@ -1,0 +1,25 @@
+# Node / Angular
+node_modules/
+dist/
+.angular/
+coverage/
+
+# .NET
+bin/
+obj/
+*.db
+*.sqlite
+*.ldf
+*.mdf
+
+# Logs / env / IDE
+*.log
+.env
+.env.*
+appsettings.Development.json
+.DS_Store
+Thumbs.db
+.vscode/
+*.user
+*.suo
+*.swp

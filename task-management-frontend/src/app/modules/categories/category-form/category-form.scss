@@ -1,0 +1,251 @@
+@use '../../../../styles' as *;
+
+.category-form-container {
+  max-width: 500px;
+  margin: var(--space-xl) auto;
+  padding: var(--space-lg);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: none;
+
+  @media (max-width: $tablet) {
+    margin: var(--space-md);
+    padding: var(--space-md);
+  }
+
+  .form-header {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+
+    h2 {
+      color: var(--text-heading);
+      font-weight: 600;
+      margin: 0 0 var(--space-sm) 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+
+      mat-icon {
+        color: var(--primary);
+        font-size: 1.5rem;
+      }
+    }
+
+    p {
+      color: var(--text-body);
+      margin: 0;
+      font-size: 0.95rem;
+    }
+  }
+
+  .form-section {
+    margin-bottom: var(--space-lg);
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-heading);
+      margin-bottom: var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+
+      mat-icon {
+        font-size: 1rem;
+        color: var(--primary);
+      }
+    }
+  }
+
+  mat-form-field {
+    width: 100%;
+    margin-bottom: var(--space-md);
+
+    mat-label {
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    input, textarea {
+      color: var(--on-surface);
+      background: var(--surface);
+    }
+
+    mat-icon[matSuffix] {
+      color: var(--primary);
+    }
+
+    mat-error {
+      font-size: 0.75rem;
+      margin-top: var(--space-xs);
+    }
+
+    mat-hint {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+  }
+
+  .color-picker-section {
+    margin: var(--space-md) 0;
+
+    .color-picker-label {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+      font-weight: 500;
+    }
+
+    .color-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+      gap: var(--space-sm);
+      max-width: 300px;
+
+      .color-option {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 3px solid transparent;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        position: relative;
+
+        &:hover {
+          transform: scale(1.1);
+          box-shadow: var(--shadow-md);
+        }
+
+        &.selected {
+          border-color: var(--primary);
+          transform: scale(1.2);
+          
+          &::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+          }
+        }
+
+        
+        &.work { background-color: var(--category-work); }
+        &.personal { background-color: var(--category-personal); }
+        &.shopping { background-color: var(--category-shopping); }
+        &.health { background-color: var(--category-health); }
+        &.red { background-color: #f44336; }
+        &.pink { background-color: #e91e63; }
+        &.purple { background-color: #9c27b0; }
+        &.indigo { background-color: #3f51b5; }
+        &.blue { background-color: #2196f3; }
+        &.cyan { background-color: #00bcd4; }
+        &.teal { background-color: #009688; }
+        &.green { background-color: #4caf50; }
+        &.lime { background-color: #8bc34a; }
+        &.yellow { background-color: #ffeb3b; }
+        &.orange { background-color: #ff9800; }
+        &.brown { background-color: #795548; }
+      }
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: flex-end;
+    margin-top: var(--space-xl);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--gray-200);
+
+    @media (max-width: $mobile) {
+      flex-direction: column;
+      
+      button {
+        width: 100%;
+      }
+    }
+
+    button {
+      padding: 12px 22px;
+      border-radius: 9999px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      min-width: 160px;
+      justify-content: center;
+      letter-spacing: 0.2px;
+      box-shadow: var(--shadow-md);
+      background: var(--brand-gradient-static) !important;
+      color: #fff !important;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.2s ease;
+
+      &:hover { box-shadow: var(--shadow-lg); filter: brightness(0.98); transform: translateY(-1px); }
+      &:active { transform: translateY(0); box-shadow: var(--shadow-md); }
+
+      mat-icon { font-size: 24px; width: 24px; height: 24px; }
+
+      &.secondary-action {  }
+    }
+  }
+
+  mat-form-field.full-width { width: 100%; margin-bottom: var(--space-md); }
+
+  .form-error {
+    margin-top: var(--space-md);
+    color: var(--danger);
+    font-weight: 500;
+    text-align: center;
+    padding: var(--space-sm);
+    background: rgba(244, 67, 54, 0.1);
+    border: 1px solid rgba(244, 67, 54, 0.3);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+
+    mat-icon {
+      font-size: 1.2rem;
+      color: var(--danger);
+    }
+  }
+}
+
+
+.category-form-container mat-form-field {
+  .mat-mdc-form-field-focus-overlay {
+    background-color: transparent;
+  }
+  
+  .mdc-notched-outline__leading,
+  .mdc-notched-outline__notch,
+  .mdc-notched-outline__trailing {
+    border-color: var(--gray-300);
+  }
+
+  &.mat-focused {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: var(--primary);
+      border-width: 2px;
+    }
+  }
+
+  &.mat-form-field-invalid {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: var(--danger);
+    }
+  }
+}

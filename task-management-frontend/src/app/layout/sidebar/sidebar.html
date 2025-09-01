@@ -1,0 +1,74 @@
+<aside class="sidebar" role="complementary" id="main-navigation">
+  <nav class="sidebar-nav" aria-label="Main navigation">
+    <div class="nav-scroll">
+      
+      <mat-nav-list class="nav-list" role="list">
+        <h3 mat-subheader role="presentation">Main</h3>
+
+        <a mat-list-item
+           routerLink="/app/dashboard"
+           routerLinkActive="active"
+           (click)="onNavClick()"
+           class="nav-item"
+           role="listitem"
+           [attr.aria-current]="router.url.includes('/dashboard') ? 'page' : null">
+          <mat-icon matListItemIcon aria-hidden="true">dashboard</mat-icon>
+          <span matListItemTitle>Dashboard</span>
+        </a>
+
+        <a mat-list-item
+           routerLink="/app/tasks"
+           routerLinkActive="active"
+           (click)="onNavClick()"
+           class="nav-item"
+           role="listitem"
+           [attr.aria-current]="router.url.includes('/tasks') ? 'page' : null">
+          <mat-icon matListItemIcon aria-hidden="true">assignment</mat-icon>
+          <span matListItemTitle>Tasks</span>
+          <span matListItemMeta class="task-count" *ngIf="taskCount > 0" 
+                [attr.aria-label]="taskCount + ' tasks'">{{ taskCount }}</span>
+        </a>
+
+        <a mat-list-item
+           routerLink="/app/categories"
+           routerLinkActive="active"
+           (click)="onNavClick()"
+           class="nav-item"
+           role="listitem"
+           [attr.aria-current]="router.url.includes('/categories') ? 'page' : null">
+          <mat-icon matListItemIcon aria-hidden="true">category</mat-icon>
+          <span matListItemTitle>Categories</span>
+          <span matListItemMeta class="category-count" *ngIf="categoryCount > 0" 
+                [attr.aria-label]="categoryCount + ' categories'">{{ categoryCount }}</span>
+        </a>
+
+        <mat-divider role="separator"></mat-divider>
+
+        <h3 mat-subheader role="presentation">Account</h3>
+
+        <a mat-list-item
+           routerLink="/app/profile"
+           routerLinkActive="active"
+           (click)="onNavClick()"
+           class="nav-item"
+           role="listitem"
+           [attr.aria-current]="router.url.includes('/profile') ? 'page' : null">
+          <mat-icon matListItemIcon aria-hidden="true">person</mat-icon>
+          <span matListItemTitle>Profile</span>
+        </a>
+      </mat-nav-list>
+    </div>
+
+    
+    <footer class="sidebar-footer">
+      <mat-divider role="separator"></mat-divider>
+      <div class="footer-actions">
+        <button mat-raised-button color="warn" class="logout-button" (click)="logout()" 
+                aria-label="Logout from account">
+          <mat-icon aria-hidden="true">logout</mat-icon>
+          Logout
+        </button>
+      </div>
+    </footer>
+  </nav>
+</aside>

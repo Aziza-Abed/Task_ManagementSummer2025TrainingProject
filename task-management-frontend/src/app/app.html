@@ -1,0 +1,7 @@
+
+<app-splash-screen *ngIf="showSplash"></app-splash-screen>
+
+<div *ngIf="!showSplash">
+  <router-outlet></router-outlet>
+</div>
+

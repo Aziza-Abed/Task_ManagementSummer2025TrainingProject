@@ -1,0 +1,253 @@
+<div class="task-list-container" [@fadeInOut] [class.compact]="compact">
+  
+  <header class="header-section">
+    <div class="title-section">
+      <h1 class="page-title">
+        <mat-icon aria-hidden="true">assignment</mat-icon>
+        Task Management
+      </h1>
+      <div class="task-stats" *ngIf="taskStats$ | async as stats" role="status" aria-label="Task statistics">
+        <mat-chip-set aria-label="Task count summary">
+          <mat-chip class="stat-chip total" [attr.aria-label]="stats.total + ' total tasks'">{{ stats.total }} Total</mat-chip>
+          <mat-chip class="stat-chip completed" [attr.aria-label]="stats.completed + ' completed tasks'">{{ stats.completed }} Completed</mat-chip>
+          <mat-chip class="stat-chip in-progress" [attr.aria-label]="stats.inProgress + ' tasks in progress'">{{ stats.inProgress }} In Progress</mat-chip>
+          <mat-chip class="stat-chip overdue" *ngIf="stats.overdue > 0" [attr.aria-label]="stats.overdue + ' overdue tasks'">{{ stats.overdue }} Overdue</mat-chip>
+        </mat-chip-set>
+      </div>
+    </div>
+    
+    <div class="action-section">
+      <button mat-raised-button color="primary" class="add-task-btn" (click)="openTaskDialog()"
+              aria-label="Add new task">
+        <mat-icon aria-hidden="true">add</mat-icon>
+        Add Task
+      </button>
+      <button mat-stroked-button class="export-btn" (click)="exportTasks()" 
+              aria-label="Export all tasks to file">
+        <mat-icon aria-hidden="true">download</mat-icon>
+        Export
+      </button>
+    </div>
+  </header>
+
+  
+  <section class="filters-section" aria-labelledby="filters-heading">
+    <mat-expansion-panel class="filters-panel" [@slideInOut] togglePosition="before" 
+                         aria-labelledby="filters-heading">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <mat-icon aria-hidden="true">filter_list</mat-icon>
+          <span id="filters-heading">Filters & Search</span>
+        </mat-panel-title>
+        <mat-panel-description>
+          <button mat-raised-button color="primary" class="add-task-btn" (click)="openTaskDialog()"
+                  aria-label="Add new task">
+            <mat-icon aria-hidden="true">add</mat-icon>
+            Add Task
+          </button>
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+      
+      <div class="filters-content">
+        <form role="search" aria-label="Task search and filters">
+          <div class="filter-row">
+            
+            <mat-form-field appearance="outline" class="search-field">
+              <mat-label>Search tasks...</mat-label>
+              <input matInput [formControl]="searchControl" 
+                     placeholder="Search by title or description"
+                     aria-label="Search tasks by title or description">
+              <mat-icon matPrefix aria-hidden="true">search</mat-icon>
+              <button mat-icon-button matSuffix (click)="searchControl.setValue('')" 
+                      *ngIf="searchControl.value"
+                      aria-label="Clear search">
+                <mat-icon aria-hidden="true">close</mat-icon>
+              </button>
+            </mat-form-field>
+
+            
+            <mat-form-field appearance="outline">
+              <mat-label>Status</mat-label>
+              <mat-select [formControl]="statusFilterControl" aria-label="Filter tasks by status">
+                <mat-option value="">All Statuses</mat-option>
+                <mat-option [value]="TaskStatus.Pending">Pending</mat-option>
+                <mat-option [value]="TaskStatus.InProgress">In Progress</mat-option>
+                <mat-option [value]="TaskStatus.Completed">Completed</mat-option>
+                <mat-option [value]="TaskStatus.Cancelled">Cancelled</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            
+            <mat-form-field appearance="outline">
+              <mat-label>Priority</mat-label>
+              <mat-select [formControl]="priorityFilterControl" aria-label="Filter tasks by priority">
+                <mat-option value="">All Priorities</mat-option>
+                <mat-option [value]="TaskPriority.Urgent">Urgent</mat-option>
+                <mat-option [value]="TaskPriority.High">High</mat-option>
+                <mat-option [value]="TaskPriority.Medium">Medium</mat-option>
+                <mat-option [value]="TaskPriority.Low">Low</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="filter-row">
+            
+            <mat-form-field appearance="outline">
+              <mat-label>Category</mat-label>
+              <mat-select [formControl]="categoryFilterControl" aria-label="Filter tasks by category">
+                <mat-option value="">All Categories</mat-option>
+                <mat-option *ngFor="let category of categories$ | async" [value]="category.id">
+                  {{ category.name }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            
+            <mat-form-field appearance="outline">
+              <mat-label>Due Date</mat-label>
+              <mat-select [formControl]="dueDateFilterControl" aria-label="Filter tasks by due date">
+                <mat-option value="">All Dates</mat-option>
+                <mat-option value="overdue">Overdue</mat-option>
+                <mat-option value="today">Due Today</mat-option>
+                <mat-option value="tomorrow">Due Tomorrow</mat-option>
+                <mat-option value="week">Due This Week</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="filter-actions">
+            <button mat-raised-button color="primary" class="clear-filters-btn" (click)="clearFilters()"
+                    aria-label="Clear all filters and show all tasks">
+              <mat-icon aria-hidden="true">clear_all</mat-icon>
+              Clear Filters
+            </button>
+          </div>
+        </form>
+      </div>
+    </mat-expansion-panel>
+  </section>
+
+  
+  <div class="loading-container" *ngIf="loading$ | async" [@fadeInOut]>
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Loading tasks...</p>
+  </div>
+
+  
+  <section class="task-content" *ngIf="!(loading$ | async)" aria-labelledby="tasks-table-heading">
+    <ng-container *ngIf="filteredTasks$ | async as tasks">
+      <div class="table-header">
+        <h2 id="tasks-table-heading" class="sr-only">Tasks Table</h2>
+        <div class="table-info" role="status" aria-live="polite">
+          {{ tasks.length }} {{ tasks.length === 1 ? 'task' : 'tasks' }} displayed
+        </div>
+      </div>
+      
+      <table mat-table [dataSource]="tasks" class="tasks-table" 
+             role="table" 
+             aria-labelledby="tasks-table-heading"
+             [attr.aria-rowcount]="tasks.length + 1">
+        
+        <caption class="sr-only">
+          Task list showing {{ tasks.length }} tasks with columns for name, description, status, priority, category, due date, and actions
+        </caption>
+        
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef role="columnheader" scope="col">Task Name</th>
+          <td mat-cell *matCellDef="let task" role="cell">
+            <span [attr.aria-label]="'Task name: ' + task.title">{{ task.title }}</span>
+          </td>
+        </ng-container>
+
+        
+        <ng-container matColumnDef="description">
+          <th mat-header-cell *matHeaderCellDef role="columnheader" scope="col">Description</th>
+          <td mat-cell *matCellDef="let task" role="cell">
+            <span [attr.aria-label]="'Description: ' + (task.description || 'No description')">
+              {{ task.description || '—' }}
+            </span>
+          </td>
+        </ng-container>
+
+        
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef role="columnheader" scope="col">Status</th>
+          <td mat-cell *matCellDef="let task" role="cell">
+            <span class="status-badge" [attr.aria-label]="'Status: ' + task.status" 
+                  [class]="'status-' + task.status.toLowerCase()">
+              {{ task.status }}
+            </span>
+          </td>
+        </ng-container>
+
+        
+        <ng-container matColumnDef="priority">
+          <th mat-header-cell *matHeaderCellDef role="columnheader" scope="col">Priority</th>
+          <td mat-cell *matCellDef="let task" role="cell">
+            <span class="priority-badge" [attr.aria-label]="'Priority: ' + task.priority"
+                  [class]="'priority-' + task.priority.toLowerCase()">
+              {{ task.priority }}
+            </span>
+          </td>
+        </ng-container>
+
+        
+        <ng-container matColumnDef="category">
+          <th mat-header-cell *matHeaderCellDef role="columnheader" scope="col">Category</th>
+          <td mat-cell *matCellDef="let task" role="cell">
+            <span [attr.aria-label]="'Category: ' + (task.category?.name || getCategoryName(task.categoryId) || 'No category')">
+              {{ task.category?.name || getCategoryName(task.categoryId) || '—' }}
+            </span>
+          </td>
+        </ng-container>
+
+        
+        <ng-container matColumnDef="dueDate">
+          <th mat-header-cell *matHeaderCellDef role="columnheader" scope="col">Due Date</th>
+          <td mat-cell *matCellDef="let task" role="cell">
+            <span [attr.aria-label]="'Due date: ' + (task.dueDate | date:'fullDate')">
+              {{ task.dueDate | date:'shortDate' }}
+            </span>
+          </td>
+        </ng-container>
+
+        
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef role="columnheader" scope="col">Actions</th>
+          <td mat-cell *matCellDef="let task" role="cell">
+            <div class="action-buttons" role="group" [attr.aria-label]="'Actions for task: ' + task.title">
+              <button mat-stroked-button class="edit-btn" (click)="openTaskDialog(task)"
+                      [attr.aria-label]="'Edit task: ' + task.title">
+                <mat-icon aria-hidden="true">edit</mat-icon>
+                Edit
+              </button>
+              <button mat-stroked-button color="warn" class="delete-btn" (click)="deleteTask(task)"
+                      [attr.aria-label]="'Delete task: ' + task.title">
+                <mat-icon aria-hidden="true">delete</mat-icon>
+                Delete
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns" role="row"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" 
+            role="row" 
+            tabindex="0"
+            [attr.aria-label]="'Task row: ' + row.title"
+            (keydown)="onTableRowKeydown($event, row)"></tr>
+      </table>
+
+      <div class="empty-state" *ngIf="tasks.length === 0" [@fadeInOut] role="status">
+        <mat-icon class="empty-icon" aria-hidden="true">assignment_turned_in</mat-icon>
+        <h2>No tasks found</h2>
+        <p>Create your first task to get started with task management.</p>
+        <button mat-raised-button color="primary" (click)="openTaskDialog()"
+                aria-label="Create your first task">
+          <mat-icon aria-hidden="true">add</mat-icon>
+          Create Task
+        </button>
+      </div>
+    </ng-container>
+  </section>
+</div>

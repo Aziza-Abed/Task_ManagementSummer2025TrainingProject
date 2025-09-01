@@ -1,0 +1,142 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1 class="page-title">
+      <mat-icon class="title-icon">dashboard</mat-icon>
+      Dashboard
+    </h1>
+    <p class="page-subtitle">Welcome back! Here's what's happening with your tasks.</p>
+  </div>
+
+  <div class="stats-grid">
+    
+    <mat-card class="stats-card" [@cardAnimation]>
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-icon total-tasks">
+            <mat-icon>assignment</mat-icon>
+          </div>
+          <div class="stat-details">
+            <h2 class="stat-number">{{ totalTasks$ | async }}</h2>
+            <p class="stat-label">Total Tasks</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    
+    <mat-card class="stats-card" [@cardAnimation]>
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-icon completed-tasks">
+            <mat-icon>check_circle</mat-icon>
+          </div>
+          <div class="stat-details">
+            <h2 class="stat-number">{{ completedTasks$ | async }}</h2>
+            <p class="stat-label">Completed</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    
+    <mat-card class="stats-card" [@cardAnimation]>
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-icon pending-tasks">
+            <mat-icon>schedule</mat-icon>
+          </div>
+          <div class="stat-details">
+            <h2 class="stat-number">{{ pendingTasks$ | async }}</h2>
+            <p class="stat-label">Pending</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    
+    <mat-card class="stats-card" [@cardAnimation]>
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-icon categories">
+            <mat-icon>category</mat-icon>
+          </div>
+          <div class="stat-details">
+            <h2 class="stat-number">{{ totalCategories$ | async }}</h2>
+            <p class="stat-label">Categories</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="dashboard-actions">
+    <div class="recent-tasks">
+      <mat-card class="recent-tasks-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>history</mat-icon>
+            Recent Tasks
+          </mat-card-title>
+          <mat-card-subtitle>Your latest task activity</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="recent-tasks-list" *ngIf="(recentTasks$ | async)?.length; else noTasks">
+            <div class="task-item" *ngFor="let task of recentTasks$ | async; trackBy: trackByTaskId">
+              <div class="task-info">
+                <h4 class="task-title">{{ task.title }}</h4>
+                <p class="task-category" *ngIf="task.categoryName">
+                  <mat-icon>label</mat-icon>
+                  {{ task.categoryName }}
+                </p>
+              </div>
+              <div class="task-status">
+                <mat-chip [class]="'status-' + task.status">{{ task.status | titlecase }}</mat-chip>
+              </div>
+            </div>
+          </div>
+          <ng-template #noTasks>
+            <div class="empty-state">
+              <mat-icon>assignment_ind</mat-icon>
+              <p>No tasks yet. Create your first task!</p>
+              <button mat-raised-button color="primary" [routerLink]="['/app/tasks']">
+                <mat-icon>add</mat-icon>
+                Create Task
+              </button>
+            </div>
+          </ng-template>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="quick-actions">
+      <mat-card class="quick-actions-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>flash_on</mat-icon>
+            Quick Actions
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="action-buttons">
+            <button mat-raised-button color="primary" [routerLink]="['/app/tasks']" class="action-btn">
+              <mat-icon>add_task</mat-icon>
+              New Task
+            </button>
+            <button mat-raised-button color="accent" [routerLink]="['/app/categories']" class="action-btn">
+              <mat-icon>add_circle</mat-icon>
+              New Category
+            </button>
+            <button mat-stroked-button [routerLink]="['/app/tasks']" class="action-btn">
+              <mat-icon>list</mat-icon>
+              View All Tasks
+            </button>
+            <button mat-stroked-button [routerLink]="['/app/profile']" class="action-btn">
+              <mat-icon>person</mat-icon>
+              Edit Profile
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

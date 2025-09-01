@@ -1,0 +1,61 @@
+<form [formGroup]="form" class="task-form">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Task Title *</mat-label>
+    <mat-icon matPrefix>assignment</mat-icon>
+    <input matInput formControlName="title" placeholder="Enter task title..." maxlength="{{ titleMaxLength }}">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Description</mat-label>
+    <mat-icon matPrefix>notes</mat-icon>
+    <textarea matInput formControlName="description" placeholder="Enter task description..." rows="4" maxlength="{{ descriptionMaxLength }}"></textarea>
+  </mat-form-field>
+
+  <div class="form-row">
+    <mat-form-field appearance="outline" class="half-width">
+      <mat-label>Status *</mat-label>
+      <mat-icon matPrefix>flag</mat-icon>
+      <mat-select formControlName="status">
+        <mat-option [value]="TaskStatus.Pending"><mat-icon>radio_button_unchecked</mat-icon> Pending</mat-option>
+        <mat-option [value]="TaskStatus.InProgress"><mat-icon>schedule</mat-icon> In Progress</mat-option>
+        <mat-option [value]="TaskStatus.Completed"><mat-icon>check_circle</mat-icon> Completed</mat-option>
+        <mat-option [value]="TaskStatus.Cancelled"><mat-icon>cancel</mat-icon> Cancelled</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="half-width">
+      <mat-label>Priority *</mat-label>
+      <mat-icon matPrefix>priority_high</mat-icon>
+      <mat-select formControlName="priority">
+        <mat-option [value]="TaskPriority.Urgent"><mat-icon [style.color]="getPriorityColor(TaskPriority.Urgent)">{{ getPriorityIcon(TaskPriority.Urgent) }}</mat-icon> Urgent</mat-option>
+        <mat-option [value]="TaskPriority.High"><mat-icon [style.color]="getPriorityColor(TaskPriority.High)">{{ getPriorityIcon(TaskPriority.High) }}</mat-icon> High</mat-option>
+        <mat-option [value]="TaskPriority.Medium"><mat-icon [style.color]="getPriorityColor(TaskPriority.Medium)">{{ getPriorityIcon(TaskPriority.Medium) }}</mat-icon> Medium</mat-option>
+        <mat-option [value]="TaskPriority.Low"><mat-icon [style.color]="getPriorityColor(TaskPriority.Low)">{{ getPriorityIcon(TaskPriority.Low) }}</mat-icon> Low</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="form-row">
+    <mat-form-field appearance="outline" class="half-width">
+      <mat-label>Category</mat-label>
+      <mat-icon matPrefix>category</mat-icon>
+      <mat-select formControlName="categoryId">
+        <mat-option [value]="null">No Category</mat-option>
+        <mat-option *ngFor="let category of categories$ | async" [value]="category.id">
+          <div class="category-option">
+            <div class="category-color" [style.background-color]="category.color"></div>
+            {{ category.name }}
+          </div>
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="half-width">
+      <mat-label>Due Date</mat-label>
+      <mat-icon matPrefix>event</mat-icon>
+      <input matInput [matDatepicker]="picker" formControlName="dueDate" placeholder="Select due date...">
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+  </div>
+</form>

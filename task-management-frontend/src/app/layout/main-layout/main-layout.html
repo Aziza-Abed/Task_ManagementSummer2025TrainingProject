@@ -1,0 +1,34 @@
+<!-- Skip link for accessibility -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div class="main-layout" [class.sidebar-open]="(isHandset$ | async) === false && sidenavOpened">
+  
+  <app-header 
+    (toggleSidebar)="toggleSidebar()"
+    [sidenavOpened]="sidenavOpened">
+  </app-header>
+
+  <mat-sidenav-container class="layout-container">
+    
+    <mat-sidenav 
+      #sidenav
+      [mode]="sidenavMode" 
+      [opened]="sidenavOpened"
+      class="main-sidenav"
+      fixedInViewport
+      [fixedTopGap]="64"
+      [fixedBottomGap]="0"
+      role="navigation"
+      aria-label="Main navigation">
+      <app-sidebar (closeSidebar)="closeSidebar()"></app-sidebar>
+    </mat-sidenav>
+
+    
+    <mat-sidenav-content class="main-content">
+      
+      <main id="main-content" class="page-content" role="main">
+        <router-outlet></router-outlet>
+      </main>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

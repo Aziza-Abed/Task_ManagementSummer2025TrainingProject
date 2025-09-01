@@ -1,0 +1,119 @@
+<div class="auth-container">
+  <mat-card class="auth-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon class="header-icon">person_add</mat-icon>
+        Create Account
+      </mat-card-title>
+      <mat-card-subtitle>
+        Join TaskFlow to start managing your tasks
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      
+      <mat-form-field appearance="outline" class="form-field" color="primary">
+        <mat-label>Username</mat-label>
+        <input
+          matInput
+          formControlName="username"
+          type="text"
+          placeholder="Enter your username"
+          required
+          autocomplete="username"
+        />
+        <mat-icon matSuffix>person</mat-icon>
+        <mat-error *ngIf="username?.touched && username?.hasError('required')">
+          Username is required
+        </mat-error>
+        <mat-error *ngIf="username?.touched && username?.hasError('minlength')">
+          Username must be at least 3 characters
+        </mat-error>
+      </mat-form-field>
+
+      
+      <mat-form-field appearance="outline" class="form-field" color="primary">
+        <mat-label>Email</mat-label>
+        <input
+          matInput
+          formControlName="email"
+          type="email"
+          placeholder="Enter your email"
+          required
+          autocomplete="email"
+        />
+        <mat-icon matSuffix>mail</mat-icon>
+        <mat-error *ngIf="email?.touched && email?.hasError('required')">
+          Email is required
+        </mat-error>
+        <mat-error *ngIf="email?.touched && email?.hasError('email')">
+          Invalid email format
+        </mat-error>
+      </mat-form-field>
+
+      
+      <mat-form-field appearance="outline" class="form-field" color="primary">
+        <mat-label>Password</mat-label>
+        <input
+          matInput
+          [type]="hidePassword ? 'password' : 'text'"
+          formControlName="password"
+          placeholder="Enter your password"
+          required
+          autocomplete="new-password"
+        />
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          (click)="togglePasswordVisibility()"
+        >
+          <mat-icon>{{
+              hidePassword ? 'visibility_off' : 'visibility'
+            }}</mat-icon>
+        </button>
+        <mat-hint align="start">At least 8 characters</mat-hint>
+        <mat-error *ngIf="password?.touched && password?.hasError('required')">
+          Password is required
+        </mat-error>
+        <mat-error
+          *ngIf="password?.touched && password?.hasError('minlength')"
+        >
+          Password must be at least 8 characters
+        </mat-error>
+      </mat-form-field>
+
+      
+      <div class="form-error" *ngIf="errorMessage">
+        <mat-icon color="warn" aria-hidden="true">error</mat-icon>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      
+      <button
+        mat-raised-button
+        color="primary"
+        class="auth-button"
+        type="submit"
+        [disabled]="form.invalid || loading"
+      >
+        <ng-container *ngIf="!loading; else loadingTpl">
+          <mat-icon>person_add</mat-icon>
+          Sign Up
+        </ng-container>
+        <ng-template #loadingTpl>
+          <mat-progress-spinner
+            mode="indeterminate"
+            diameter="20"
+          ></mat-progress-spinner>
+          Creating account...
+        </ng-template>
+      </button>
+    </form>
+
+    <mat-card-actions>
+      <span>Already have an account?</span>
+      <a routerLink="/auth/login">Sign In</a>
+    </mat-card-actions>
+  </mat-card>
+</div>

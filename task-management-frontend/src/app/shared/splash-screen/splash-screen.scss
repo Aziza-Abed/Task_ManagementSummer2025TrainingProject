@@ -1,0 +1,119 @@
+.splash-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+
+  background: linear-gradient(-45deg, #6a1b9a, #9c27b0, #ab47bc, #8e24aa);
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+
+  text-align: center;
+  color: #000;
+}
+
+.splash-content {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 3rem 4rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  animation: fadeInUp 0.8s ease-out;
+  min-width: 300px;
+  max-width: 400px;
+  width: 90vw;
+}
+
+.splash-container.leaving .splash-content {
+  animation: fadeOutDown 0.36s ease forwards;
+}
+
+.splash-container.leaving .app-logo {
+  animation: none;
+  filter: blur(0.5px) brightness(0.9);
+}
+
+.logo-container {
+  margin-bottom: 1rem;
+
+  .app-logo {
+    font-size: 4rem;
+    color: #6a1b9a;
+    text-shadow: 0 0 12px rgba(155, 0, 255, 0.6);
+    animation: pulseGlow 2s infinite;
+  }
+
+  .app-name {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #000;
+    letter-spacing: 1px;
+  }
+}
+
+.tagline {
+  font-size: 1.1rem;
+  color: #333;
+  margin-bottom: 1.5rem;
+  animation: fadeIn 2s ease;
+  font-weight: 600;
+}
+
+.status-text {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 0.5rem;
+  font-style: italic;
+  animation: fadeIn 2.5s ease;
+}
+
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+  margin: 1rem 0;
+  color: #6a1b9a;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+
+  .auth-btn {
+    min-width: 120px;
+    font-weight: 600;
+    text-transform: none;
+    transition: transform 0.2s ease;
+  }
+
+  .auth-btn:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOutDown {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(20px); }
+}
+
+@keyframes pulseGlow {
+  0% { text-shadow: 0 0 8px rgba(155, 0, 255, 0.6); }
+  50% { text-shadow: 0 0 20px rgba(155, 0, 255, 0.9); }
+  100% { text-shadow: 0 0 8px rgba(155, 0, 255, 0.6); }
+}

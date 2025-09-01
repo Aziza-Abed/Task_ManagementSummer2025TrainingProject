@@ -1,0 +1,58 @@
+<header role="banner">
+  <mat-toolbar class="app-header" color="primary">
+    <div class="header-left">
+      <button
+        mat-icon-button
+        (click)="toggleSidebar.emit()"
+        aria-label="Toggle navigation sidebar"
+        aria-expanded="{{sidenavOpened}}"
+        aria-controls="main-navigation">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <div class="app-title">
+        <mat-icon class="title-icon" aria-hidden="true">task_alt</mat-icon>
+        <div class="title-text">TaskFlow</div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button
+        #menuTrigger="matMenuTrigger"
+        [attr.aria-expanded]="menuTrigger?.menuOpen"
+        [matMenuTriggerFor]="userMenu"
+        aria-haspopup="menu"
+        class="user-avatar-btn"
+        mat-button>
+        <mat-icon class="username-icon" aria-hidden="true">person</mat-icon>
+        <mat-icon class="dropdown-arrow" aria-hidden="true">keyboard_arrow_down</mat-icon>
+        <span class="sr-only" *ngIf="currentUser">{{currentUser.username}}</span>
+      </button>
+
+
+      <mat-menu #userMenu="matMenu" xPosition="before" role="menu">
+        <button mat-menu-item class="user-info" [routerLink]="['/app/profile']" role="menuitem" aria-label="Go to profile">
+          <div class="user-avatar-large">
+            <img
+              [src]="headerImageError ? '/default-avatar.svg' : (currentUser?.profilePicture || '/default-avatar.svg')"
+              [alt]="'Profile picture of ' + currentUser?.username"
+              (error)="onHeaderImageError()"
+              class="avatar-image">
+          </div>
+          <div class="user-details">
+            <h4>{{ currentUser?.username }}</h4>
+            <p>{{ currentUser?.email }}</p>
+          </div>
+        </button>
+
+        <mat-divider role="separator"></mat-divider>
+
+        <button mat-menu-item (click)="logout()" role="menuitem">
+          <mat-icon aria-hidden="true">logout</mat-icon>
+          <span>Logout</span>
+        </button>
+      </mat-menu>
+
+    </div>
+  </mat-toolbar>
+</header>

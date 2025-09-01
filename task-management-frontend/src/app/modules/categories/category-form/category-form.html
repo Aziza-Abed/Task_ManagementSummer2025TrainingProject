@@ -1,0 +1,30 @@
+<div class="category-form-container">
+  <h2>{{ isEdit ? 'Edit Category' : 'New Category' }}</h2>
+
+  <form (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Category Name</mat-label>
+      <input matInput [(ngModel)]="category.name" name="name" required placeholder="Enter category name" />
+      <mat-icon matSuffix>label</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea matInput [(ngModel)]="category.description" name="description" rows="3" placeholder="Optional description"></textarea>
+      <mat-icon matSuffix>notes</mat-icon>
+    </mat-form-field>
+
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit" class="primary-action">
+        <mat-icon>save</mat-icon>
+        {{ isEdit ? 'Update' : 'Create' }}
+      </button>
+      <button mat-stroked-button type="button" class="secondary-action" (click)="router.navigate(['/app/categories'])">
+        <mat-icon>cancel</mat-icon>
+        Cancel
+      </button>
+    </div>
+  </form>
+
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+</div>

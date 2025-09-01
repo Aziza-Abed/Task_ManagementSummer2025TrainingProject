@@ -1,0 +1,90 @@
+:host {
+  display: block;
+  height: 100vh;
+  font-family: var(--font-family);
+  color: var(--on-surface);
+  background: var(--background);
+}
+
+.mat-mdc-button.mat-primary {
+  --mdc-protected-button-container-color: var(--primary);
+  --mdc-protected-button-label-text-color: white;
+}
+
+.mat-mdc-button.mat-primary:hover {
+  --mdc-protected-button-container-color: var(--primary-dark);
+}
+
+.mat-mdc-button.mat-accent {
+  --mdc-protected-button-container-color: var(--secondary);
+  --mdc-protected-button-label-text-color: white;
+}
+
+.mat-mdc-form-field.mat-primary {
+  --mdc-outlined-text-field-focus-outline-color: var(--primary);
+  --mdc-outlined-text-field-label-text-color: var(--on-surface-variant);
+}
+
+.mat-mdc-card {
+  --mdc-elevated-card-container-color: var(--surface);
+  --mdc-elevated-card-container-shadow: var(--shadow-sm);
+}
+
+.mat-toolbar.mat-primary {
+  background: var(--brand-1);
+  color: white;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.mat-mdc-menu-panel {
+  --mat-menu-container-color: var(--surface);
+}
+
+.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-color: var(--on-surface);
+  --mdc-snackbar-supporting-text-color: var(--surface);
+}
+
+.mat-mdc-progress-spinner {
+  --mdc-circular-progress-active-indicator-color: var(--primary);
+}
+
+.mat-mdc-raised-button.mat-primary, .mat-mdc-unelevated-button.mat-primary {
+  background: var(--primary);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.mat-mdc-raised-button.mat-primary:hover, .mat-mdc-unelevated-button.mat-primary:hover {
+  background: var(--brand-2);
+}
+
+.mat-mdc-raised-button.mat-primary.btn-brand, .mat-mdc-unelevated-button.mat-primary.btn-brand {
+  background: var(--brand-gradient-static);
+  background-size: 300% 300%;
+  transition: background-position 400ms ease;
+}
+
+.mat-mdc-raised-button.mat-primary.btn-brand:hover, .mat-mdc-unelevated-button.mat-primary.btn-brand:hover {
+  background-position: 100% 50%;
+}
+
+.mat-mdc-standard-chip {
+  --mdc-chip-container-height: 32px;
+  --mdc-chip-label-text-size: 0.875rem;
+}
+
+.mat-mdc-dialog-container {
+  --mdc-dialog-container-color: var(--surface);
+}
+
+.mat-drawer-container {
+  background: var(--background);
+  color: var(--on-surface);
+}
+
+.mat-drawer {
+  background: var(--surface);
+  color: var(--on-surface);
+}

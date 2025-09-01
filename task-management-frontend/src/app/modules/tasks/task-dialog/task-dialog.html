@@ -1,0 +1,24 @@
+<div class="task-dialog">
+  <h2 mat-dialog-title>
+    <mat-icon>{{ isEditMode ? 'edit' : 'add' }}</mat-icon>
+    {{ isEditMode ? 'Edit Task' : 'Create New Task' }}
+  </h2>
+
+  <mat-dialog-content>
+    <app-task-form-fields [form]="taskForm" [categories$]="categories$"></app-task-form-fields>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-raised-button type="button" class="dialog-cancel-btn" (click)="onCancel()">
+      Cancel
+    </button>
+    <button mat-raised-button 
+            class="dialog-primary-btn"
+            type="button"
+            (click)="onSave()"
+            [disabled]="taskForm.invalid">
+      <mat-icon>{{ isEditMode ? 'save' : 'add' }}</mat-icon>
+      {{ isEditMode ? 'Save Changes' : 'Create Task' }}
+    </button>
+  </mat-dialog-actions>
+</div>
